@@ -1,0 +1,32 @@
+name: Auto-Retrain YOLOv8 Model
+
+on:
+  repository_dispatch:
+    types: [trigger_retrain]
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install ultralytics tensorflowjs
+
+      - name: Log retrain trigger
+        run: echo "Retraining triggered at $(date) — this is a placeholder for the full pipeline"
+
+      - name: Placeholder retrain
+        run: |
+          echo "In production, this would:"
+          echo "1. Download correction dataset from MongoDB/Firebase"
+          echo "2. Fine-tune YOLOv8n with --batch 4 --epochs 10"
+          echo "3. Export to TF.js format"
+          echo "4. Deploy to CDN/static hosting"

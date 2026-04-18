@@ -1,0 +1,30 @@
+name: AgMarkNet Price Scraper
+
+on:
+  schedule:
+    - cron: '30 1 * * *'  # 7:00 AM IST = 01:30 UTC
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: cd server && npm ci
+
+      - name: Run scraper
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        run: cd server && node scrapers/agmarknet.js --run-now
+
+      - name: Health check
+        if: always()
+        run: echo "Scraper job completed at $(date)"

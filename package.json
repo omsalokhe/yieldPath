@@ -1,0 +1,23 @@
+{
+  "name": "yieldpath",
+  "version": "1.0.0",
+  "description": "YieldPath — Real-time decision engine for Indian agricultural markets",
+  "private": true,
+  "scripts": {
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "install:all": "cd client && npm install && cd ../server && npm install",
+    "build:client": "cd client && npm run build"
+  },
+  "keywords": [
+    "agriculture",
+    "india",
+    "decision-engine",
+    "offline-first"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

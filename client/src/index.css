@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Root Variables & Reset ─────────────────────── */
+:root {
+  --grade-a: #16a34a;
+  --grade-b: #ea580c;
+  --grade-c: #dc2626;
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --border: #e2e8f0;
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Safe areas for notched phones */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ─── High Contrast Mode ─────────────────────────── */
+[data-hc="1"] {
+  --grade-a: #00FF00;
+  --grade-b: #FFD700;
+  --grade-c: #FF2200;
+  --bg: #000000;
+  --text: #FFFFFF;
+  --border: #FFFFFF;
+  color-scheme: dark;
+}
+
+[data-hc="1"] body {
+  background: #000 !important;
+  color: #fff !important;
+  font-size: 18px;
+}
+
+[data-hc="1"] .bg-white,
+[data-hc="1"] .bg-gray-50,
+[data-hc="1"] .bg-gray-100,
+[data-hc="1"] .bg-green-50,
+[data-hc="1"] .bg-yp-50 {
+  background: #000 !important;
+  border-color: #fff !important;
+  border-width: 2px !important;
+}
+
+[data-hc="1"] .text-gray-500,
+[data-hc="1"] .text-gray-600,
+[data-hc="1"] .text-gray-700,
+[data-hc="1"] .text-gray-800,
+[data-hc="1"] .text-gray-900 {
+  color: #fff !important;
+}
+
+[data-hc="1"] .text-green-600 { color: #00FF00 !important; }
+[data-hc="1"] .text-amber-600 { color: #FFD700 !important; }
+[data-hc="1"] .text-red-500 { color: #FF2200 !important; }
+
+/* ─── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3d38;
+  border-radius: 2px;
+}
+
+/* ─── Bottom Nav ─────────────────────────────────── */
+.bottom-nav {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: all 0.2s;
+  text-decoration: none;
+  min-height: 56px;
+  min-width: 56px;
+}
+
+.bottom-nav-item.active {
+  color: #16a34a;
+}
+
+.bottom-nav-item span:first-child {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+/* ─── Glass Card Effect ──────────────────────────── */
+.glass {
+  background: rgba(26, 36, 32, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(45, 61, 56, 0.3);
+}
+
+/* ─── Shimmer Loading Effect ─────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(45, 61, 56, 0.2) 25%,
+    rgba(45, 61, 56, 0.4) 50%,
+    rgba(45, 61, 56, 0.2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ─── Touch Target Enforcement ───────────────────── */
+button, a, [role="button"], input, select, textarea {
+  min-height: 44px; /* base minimum, components override to 56px */
+}
+
+/* ─── Input Styles ───────────────────────────────── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
