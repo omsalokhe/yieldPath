@@ -28,17 +28,25 @@ router.get('/', async (req, res) => {
     const gradeResult = computeGradeDistribution(detections, totalWeight_kg);
 
     // Find matching routes
-    const availableRoutes = await Route.find({
+    let availableRoutes = await Route.find({
       commodity: commodity,
       district: district,
       isActive: true,
     }).lean();
 
+    // Fallback: If no district match, just find any routes for this commodity
+    if (availableRoutes.length === 0) {
+      availableRoutes = await Route.find({
+        commodity: commodity,
+        isActive: true,
+      }).lean();
+    }
+
     if (availableRoutes.length === 0) {
       return res.json({
         ranked: [],
         gradeResult,
-        message: 'No routes found for this commodity/district. Seed route data first.',
+        message: 'No routes found for this commodity. Seed route data first.',
       });
     }
 

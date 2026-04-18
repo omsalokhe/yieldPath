@@ -31,10 +31,12 @@ export default function ScanPage() {
   const [routes, setRoutes] = useState([]);
   const [selectedRoute, setSelectedRoute] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [isLoadingRoutes, setIsLoadingRoutes] = useState(false);
 
   const handleScanComplete = useCallback(async (result) => {
     setScanResult(result);
     setStep('results');
+    setIsLoadingRoutes(true);
 
     // Fetch routes from server (or use NVS locally if offline)
     try {
@@ -62,6 +64,8 @@ export default function ScanPage() {
       const offlineRoutes = generateOfflineRoutes(result);
       setRoutes(offlineRoutes);
       setSelectedRoute(offlineRoutes[0]);
+    } finally {
+      setIsLoadingRoutes(false);
     }
   }, [selectedDistrict]);
 
@@ -247,7 +251,7 @@ export default function ScanPage() {
             <h3 className="text-gray-800 text-sm font-semibold mb-3 uppercase tracking-wider">
               🛣️ {t('best_route')}
             </h3>
-            {routes.length === 0 ? (
+            {isLoadingRoutes ? (
               <div className="space-y-3">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="bg-white rounded-rural p-4 border border-gray-100 shadow-sm flex items-center justify-between shimmer">
@@ -255,6 +259,10 @@ export default function ScanPage() {
                     <div className="h-8 bg-gray-200 rounded w-1/4"></div>
                   </div>
                 ))}
+              </div>
+            ) : routes.length === 0 ? (
+              <div className="bg-white rounded-rural p-6 border border-gray-100 text-center text-gray-500 shadow-sm">
+                No routes found for this commodity in your district.
               </div>
             ) : (
               <div className="space-y-3">
